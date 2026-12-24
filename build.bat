@@ -3,6 +3,8 @@ setlocal
 set "GAME_TITLE=Marvel Nemesis - Rise of the Imperfects"
 set "GAME_XBE=default.xbe"
 set "GAME_XBE_SHA1=66481feb81d9a00a63f0d2f0a203a297b712cfb5"
+rem the same release with a media-patched header: identical code (android/native/xbe_identity.py)
+set "GAME_XBE_SHA1_ALT=c4ef6a216792297ead06403f364aad38f2db6346"
 set "GAME_EXE=MarvelNemesis"
 title %GAME_TITLE% - Build
 cd /d "%~dp0"
@@ -17,7 +19,7 @@ set "VSWHERE=%VSINST%\vswhere.exe"
 set "OUT=%CD%\out\build\release"
 
 if not exist assets\%GAME_XBE% goto :nogame
-powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; if ((Get-FileHash -LiteralPath 'assets\%GAME_XBE%' -Algorithm SHA1).Hash -ne '%GAME_XBE_SHA1%') { Write-Error 'Unsupported default.xbe. See docs/BUILDING.md for the required SHA-1.'; exit 1 }" || goto :fail
+powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; if ((Get-FileHash -LiteralPath 'assets\%GAME_XBE%' -Algorithm SHA1).Hash -notin '%GAME_XBE_SHA1%','%GAME_XBE_SHA1_ALT%') { Write-Error 'Unsupported default.xbe. See docs/BUILDING.md for the required SHA-1.'; exit 1 }" || goto :fail
 if not exist "%VSWHERE%" (
     echo       Visual Studio Installer was not found. See docs\BUILDING.md.
     goto :fail

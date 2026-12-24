@@ -34,7 +34,8 @@ const app::GameInfo app::kGame = {
     .rumble = game::settings_panel::FilterRumble,  // changes a rumble before it is set
     .controller_port = game::pc_controls::ControllerPort,
     .ui_input = game::settings_panel::PrepareInput,
-    .supported_xbe_sha1 = "66481feb81d9a00a63f0d2f0a203a297b712cfb5",
+    // Known pins are checked by build.bat; at run time the game must match the xbe this exe was built from (kImageSha1).
+    .supported_xbe_sha1 = nullptr,
     .data_directory = "saves",
     .mods_directory = "mods",
 };
